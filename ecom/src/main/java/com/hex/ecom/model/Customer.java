@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 
 @Entity
 public class Customer {
@@ -12,7 +13,9 @@ public class Customer {
     private Long id;
     private String name;
     private String city;
-
+ @OneToOne
+    private User user;
+    
     public Long getId() {
         return id;
     }
@@ -35,6 +38,14 @@ public class Customer {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
 
